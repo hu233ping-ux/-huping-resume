@@ -1248,6 +1248,230 @@
     .act-lb-next { right: -10px; }
   }
 
+  /* ── DATA ANALYSIS CASE ── */
+  .data-case-container {
+    margin-top: 48px;
+  }
+
+  .data-case-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 32px;
+    transition: border-color 0.3s, box-shadow 0.3s;
+  }
+
+  .data-case-card:hover {
+    border-color: var(--highlight);
+    box-shadow: 0 4px 20px rgba(79, 70, 229, 0.08);
+  }
+
+  .data-case-header {
+    display: flex;
+    align-items: flex-start;
+    gap: 16px;
+    margin-bottom: 24px;
+  }
+
+  .data-case-icon {
+    width: 48px;
+    height: 48px;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 24px;
+    flex-shrink: 0;
+  }
+
+  .data-case-title-group {
+    flex: 1;
+  }
+
+  .data-case-title {
+    font-family: 'Noto Serif SC', serif;
+    font-size: 20px;
+    font-weight: 600;
+    color: var(--text-primary);
+    margin-bottom: 8px;
+    line-height: 1.4;
+  }
+
+  .data-case-meta {
+    display: flex;
+    gap: 16px;
+    flex-wrap: wrap;
+  }
+
+  .data-case-meta-item {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 12px;
+    color: var(--text-muted);
+    font-weight: 500;
+  }
+
+  .data-case-meta-item span {
+    color: var(--text-secondary);
+  }
+
+  .data-case-desc {
+    font-size: 14.5px;
+    color: var(--text-secondary);
+    line-height: 1.8;
+    margin-bottom: 20px;
+    padding-left: 64px;
+  }
+
+  .data-case-highlights {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 12px;
+    margin-bottom: 24px;
+    padding-left: 64px;
+  }
+
+  .data-highlight-item {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 13px;
+    color: var(--text-secondary);
+  }
+
+  .data-highlight-icon {
+    width: 20px;
+    height: 20px;
+    background: var(--accent-light);
+    border-radius: 6px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 11px;
+    flex-shrink: 0;
+  }
+
+  .data-case-image-wrapper {
+    position: relative;
+    border-radius: 12px;
+    overflow: hidden;
+    border: 1px solid var(--border);
+    background: #FAFAFA;
+    cursor: pointer;
+    transition: transform 0.3s, box-shadow 0.3s;
+  }
+
+  .data-case-image-wrapper:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.08);
+  }
+
+  .data-case-image {
+    width: 100%;
+    height: auto;
+    display: block;
+  }
+
+  .data-case-image-overlay {
+    position: absolute;
+    top: 12px;
+    right: 12px;
+    background: rgba(0, 0, 0, 0.6);
+    color: white;
+    font-size: 11px;
+    font-weight: 600;
+    padding: 6px 12px;
+    border-radius: 6px;
+    backdrop-filter: blur(8px);
+    letter-spacing: 0.05em;
+    opacity: 0;
+    transition: opacity 0.3s;
+  }
+
+  .data-case-image-wrapper:hover .data-case-image-overlay {
+    opacity: 1;
+  }
+
+  /* Lightbox for data case images */
+  .data-lightbox {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(0, 0, 0, 0.92);
+    z-index: 9999;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+  }
+
+  .data-lightbox.active {
+    display: flex;
+  }
+
+  .data-lb-content {
+    max-width: 95vw;
+    max-height: 95vh;
+    position: relative;
+  }
+
+  .data-lb-image {
+    max-width: 100%;
+    max-height: 95vh;
+    border-radius: 8px;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
+  }
+
+  .data-lb-close {
+    position: absolute;
+    top: -40px;
+    right: 0;
+    background: rgba(255, 255, 255, 0.15);
+    border: none;
+    color: white;
+    font-size: 24px;
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: background 0.2s;
+  }
+
+  .data-lb-close:hover {
+    background: rgba(255, 255, 255, 0.25);
+  }
+
+  @media (max-width: 768px) {
+    .data-case-card {
+      padding: 24px;
+    }
+
+    .data-case-header {
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .data-case-desc,
+    .data-case-highlights {
+      padding-left: 0;
+    }
+
+    .data-case-highlights {
+      grid-template-columns: 1fr;
+    }
+
+    .data-case-title {
+      font-size: 18px;
+    }
+  }
+
 </style>
 </head>
 <body>
@@ -1259,6 +1483,7 @@
     <li><a href="#experience">工作经历</a></li>
     <li><a href="#skills">核心技能</a></li>
     <li><a href="#activities">活动集锦</a></li>
+    <li><a href="#data-analysis">数据分析</a></li>
     <li><a href="#projects">项目亮点</a></li>
     <li><a href="#education">教育背景</a></li>
     <li><a href="#contact">联系方式</a></li>
@@ -1674,6 +1899,129 @@
 
   <hr class="divider">
 
+  <!-- DATA ANALYSIS CASE -->
+  <section id="data-analysis">
+    <div class="section-label">数据洞察案例</div>
+    
+    <div class="data-case-container">
+      <div class="data-case-card">
+        <div class="data-case-header">
+          <div class="data-case-icon">📊</div>
+          <div class="data-case-title-group">
+            <h3 class="data-case-title">2025年大区五省学术活动运营分析</h3>
+            <div class="data-case-meta">
+              <div class="data-case-meta-item">
+                🎯 <span>业务目标</span>
+              </div>
+              <div class="data-case-meta-item">
+                🛠️ <span>Python + Matplotlib</span>
+              </div>
+              <div class="data-case-meta-item">
+                📅 <span>2025年度全景分析</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="data-case-desc">
+          基于2025年全年财务与运营数据，构建多维度分析看板，全面评估五省（湘、赣、鄂、黔、桂）学术活动投入产出效率。通过科室预算投入、活动类型分布及核心人员效能分析，为区域资源配置与战略决策提供数据支撑。
+        </div>
+
+        <div class="data-case-highlights">
+          <div class="data-highlight-item">
+            <div class="data-highlight-icon">💰</div>
+            <span>科室预算投入全景对比（科室 vs 省份）</span>
+          </div>
+          <div class="data-highlight-item">
+            <div class="data-highlight-icon">📈</div>
+            <span>2025年基金度使用月度趋势追踪</span>
+          </div>
+          <div class="data-highlight-item">
+            <div class="data-highlight-icon">🎭</div>
+            <span>五省活动类型与记录数结构分析</span>
+          </div>
+          <div class="data-highlight-item">
+            <div class="data-highlight-icon">👥</div>
+            <span>核心人员效能矩阵（Top 40分析）</span>
+          </div>
+          <div class="data-highlight-item">
+            <div class="data-highlight-icon">🏥</div>
+            <span>重点科室 vs 省份装机热力图</span>
+          </div>
+          <div class="data-highlight-item">
+            <div class="data-highlight-icon">⚡</div>
+            <span>数据驱动决策，优化资源配置</span>
+          </div>
+        </div>
+
+        <div class="data-case-image-wrapper" onclick="openDataLightbox('data-analysis-case-1.jpg')">
+          <img src="data-analysis-case-1.jpg" alt="2025年大区五省学术活动运营分析看板" class="data-case-image">
+          <div class="data-case-image-overlay">🔍 点击查看大图</div>
+        </div>
+      </div>
+
+      <!-- Case 2 -->
+      <div class="data-case-card">
+        <div class="data-case-header">
+          <div class="data-case-icon">📊</div>
+          <div class="data-case-title-group">
+            <h3 class="data-case-title">2025年E2五省外部招采数据分析</h3>
+            <div class="data-case-meta">
+              <div class="data-case-meta-item">
+                📈 <span>市场洞察</span>
+              </div>
+              <div class="data-case-meta-item">
+                🛠️ <span>Python + 数据可视化</span>
+              </div>
+              <div class="data-case-meta-item">
+                📅 <span>2025年度E2大区</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="data-case-desc">
+          基于2025年E2五省外部招采数据，构建全景可视化看板，深度剖析各品牌市场占有率、省份销售结构及核心医院贡献度，为竞争策略制定和资源投放优化提供数据依据。
+        </div>
+
+        <div class="data-case-highlights">
+          <div class="data-highlight-item">
+            <div class="data-highlight-icon">💰</div>
+            <span>E2五省各品牌销售额占比分析</span>
+          </div>
+          <div class="data-highlight-item">
+            <div class="data-highlight-icon">📊</div>
+            <span>五省市场结构与年度对标</span>
+          </div>
+          <div class="data-highlight-item">
+            <div class="data-highlight-icon">🏥</div>
+            <span>Top 1-20 核心医院贡献度排名</span>
+          </div>
+          <div class="data-highlight-item">
+            <div class="data-highlight-icon">📈</div>
+            <span>各省设备市场份额分布</span>
+          </div>
+          <div class="data-highlight-item">
+            <div class="data-highlight-icon">🎯</div>
+            <span>竞品格局与战略洞察</span>
+          </div>
+          <div class="data-highlight-item">
+            <div class="data-highlight-icon">⚡</div>
+            <span>数据驱动市场决策</span>
+          </div>
+        </div>
+
+        <div class="data-case-image-wrapper" onclick="openDataLightbox('data-analysis-case-2.png')">
+          <img src="data-analysis-case-2.png" alt="2025年E2五省外部招采数据分析看板" class="data-case-image">
+          <div class="data-case-image-overlay">🔍 点击查看大图</div>
+        </div>
+      </div>
+    </div>
+
+  </section>
+
+  <hr class="divider">
+
   <!-- PROJECTS -->
   <section id="projects">
     <div class="section-label">项目亮点</div>
@@ -1822,4 +2170,122 @@
       </div>
       <div class="contact-card">
         <div class="contact-icon">✉️</div>
-        <div class="contact-label">邮箱</d
+        <div class="contact-label">邮箱</d        <div class="contact-label">邮箱</div>
+        <div class="contact-value"><a href="/cdn-cgi/l/email-protection" class="__cf_email__" data-cfemail="f9918c8990979ecbcacab98888d79a9694">[email&#160;protected]</a></div>
+      </div>
+      <div class="contact-card">
+        <div class="contact-icon">📍</div>
+        <div class="contact-label">现居地</div>
+        <div class="contact-value">湖南 · 长沙</div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<!-- Lightbox for data analysis images -->
+<div class="data-lightbox" id="dataLightbox">
+  <div class="data-lb-content">
+    <button class="data-lb-close" onclick="closeDataLightbox()">✕</button>
+    <img id="dataLightboxImage" class="data-lb-image" src="" alt="">
+  </div>
+</div>
+
+<script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script><script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script><script>
+// Data analysis case lightbox
+function openDataLightbox(imageSrc) {
+  const lightbox = document.getElementById('dataLightbox');
+  const image = document.getElementById('dataLightboxImage');
+  image.src = imageSrc;
+  lightbox.classList.add('active');
+  document.body.style.overflow = 'hidden';
+}
+
+function closeDataLightbox() {
+  const lightbox = document.getElementById('dataLightbox');
+  lightbox.classList.remove('active');
+  document.body.style.overflow = '';
+}
+
+// Close on click outside image
+document.getElementById('dataLightbox').addEventListener('click', function(e) {
+  if (e.target === this) {
+    closeDataLightbox();
+  }
+});
+
+// Close on ESC key
+document.addEventListener('keydown', function(e) {
+  if (e.key === 'Escape') {
+    closeDataLightbox();
+  }
+});
+
+// Activity lightbox (existing code if any)
+let currentImageIndex = 0;
+let currentImages = [];
+
+function openLightbox(index) {
+  currentImageIndex = index;
+  const lightbox = document.getElementById('activityLightbox');
+  if (!lightbox) return;
+  
+  const img = document.getElementById('lightboxImage');
+  const title = document.getElementById('lightboxTitle');
+  const counter = document.getElementById('lightboxCounter');
+  
+  // Get all activity images
+  const cards = document.querySelectorAll('.act-card-new');
+  currentImages = [];
+  
+  cards.forEach(card => {
+    const imgElement = card.querySelector('.act-img');
+    if (imgElement) {
+      currentImages.push({
+        src: imgElement.src,
+        title: card.querySelector('.act-card-title-new').textContent
+      });
+    }
+  });
+  
+  if (currentImages.length > 0) {
+    img.src = currentImages[currentImageIndex].src;
+    title.textContent = currentImages[currentImageIndex].title;
+    counter.textContent = `${currentImageIndex + 1} / ${currentImages.length}`;
+    lightbox.classList.add('active');
+    document.body.style.overflow = 'hidden';
+  }
+}
+
+function closeLightbox() {
+  const lightbox = document.getElementById('activityLightbox');
+  if (lightbox) {
+    lightbox.classList.remove('active');
+    document.body.style.overflow = '';
+  }
+}
+
+function prevImage() {
+  currentImageIndex = (currentImageIndex - 1 + currentImages.length) % currentImages.length;
+  updateLightboxImage();
+}
+
+function nextImage() {
+  currentImageIndex = (currentImageIndex + 1) % currentImages.length;
+  updateLightboxImage();
+}
+
+function updateLightboxImage() {
+  const img = document.getElementById('lightboxImage');
+  const title = document.getElementById('lightboxTitle');
+  const counter = document.getElementById('lightboxCounter');
+  
+  if (currentImages.length > 0) {
+    img.src = currentImages[currentImageIndex].src;
+    title.textContent = currentImages[currentImageIndex].title;
+    counter.textContent = `${currentImageIndex + 1} / ${currentImages.length}`;
+  }
+}
+
+// Close on ESC key for activity lightbox
+document.addEventLi
